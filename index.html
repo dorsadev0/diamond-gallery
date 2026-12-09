@@ -1,12 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./output.css">
+    <title>diamodgallery</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-<body>
-    <h1>dorsa</h1>
+<style>
+    body {
+        font-family: 'vazirmatn', sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .brand {
+        letter-spacing: 3px;
+    }
+</style>
+
+<body class="bg-white text-[#252a31]">
+    <!-- Top announcement -->
+    <div class="bg-[#252A31] text-white text-center py-2 px-4 text-xs sm:text-sm">
+        جدیدترین کالکشن دیاموند گالری را ببینید.
+    </div>
+
+    <!-- Main header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="h-20 flex items-center justify-between">
+
+            <!-- Right side icons -->
+            <div class="flex items-center gap-4">
+
+                <!-- Mobile menu -->
+                <details class="relative md:hidden">
+                    <summary class="list-none cursor-pointer p-2 rounded-lg hover:bg-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </summary>
+
+                    <!-- Dropdown menu -->
+                    <nav
+                        class="absolute right-0 top-12 w-64 bg-white shadow-xl border border-gray-100 rounded-xl p-4 flex flex-col gap-1">
+
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">صفحه اصلی</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">جدیدترین محصولات</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">شومیز و بلوز</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">شلوار</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">دامن</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">کت و شلوار</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">کت و دامن</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">کت سارافن</a>
+                        <a href="#" class="p-3 hover:bg-gray-50 rounded-lg">تماس با ما</a>
+
+                    </nav>
+                </details>
+
+                <!-- Search -->
+                <a href="#" aria-label="جستجو" class="p-2 hover:bg-gray-100 rounded-full transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.6">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-4-4" />
+                    </svg>
+                </a>
+
+            </div>
+
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-center leading-none">
+                <span class="text-xl sm:text-2xl font-extrabold brand">
+                    DIAMOND
+                </span>
+                <span class="text-[9px] text-[#82909A] mt-2 brand">
+                    GALLERY
+                </span>
+            </a>
+
+            <!-- Left side icons -->
+            <div class="flex items-center gap-3">
+
+                <!-- Account -->
+                <a href="#" aria-label="حساب کاربری"
+                    class="hidden sm:block p-2 hover:bg-gray-100 rounded-full transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M5 21c0-4 3-7 7-7s7 3 7 7" />
+                    </svg>
+                </a>
+
+                <!-- Shopping bag -->
+                <a href="#" aria-label="سبد خرید" class="p-2 hover:bg-gray-100 rounded-full transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.6">
+                        <path d="M5 8h14l1 13H4L5 8Z" />
+                        <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                    </svg>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Desktop navigation -->
+        <nav class="hidden md:flex items-center justify-center gap-7 lg:gap-10 border-t border-gray-100 py-4 text-sm">
+
+            <a href="#" class="hover:text-[#82909A] transition">صفحه اصلی</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">جدیدترین محصولات</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">شومیز و بلوز</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">شلوار</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">دامن</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">کت و شلوار</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">کت و دامن</a>
+
+            <a href="#" class="hover:text-[#82909A] transition">کت سارافن</a>
+
+        </nav>
+
+    </div>
+
+
+    <section class="max-w-7xl mx-auto px-4 py-10 sm:py-16">
+
+        <div class="bg-[#F1F2F0] rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
+
+            <div class="p-8 sm:p-12 text-center md:text-right">
+
+                <p class="text-[#82909A] text-sm mb-4 tracking-widest">
+                    NEW COLLECTION
+                </p>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-relaxed">
+                    استایل تو،
+                    <br>
+                    امضای توست.
+                </h1>
+
+                <p class="text-gray-500 mt-5 text-sm sm:text-base">
+                    جدیدترین انتخاب‌های دنیای مد و پوشاک زنانه
+                    در دیاموند گالری.
+                </p>
+
+                <a href="#"
+                    class="inline-block mt-8 bg-[#252A31] text-white px-8 py-3 rounded-lg hover:bg-[#65747C] transition">
+                    مشاهده محصولات
+                </a>
+
+            </div>
+
+            <div class="h-72 md:h-105">
+                <img src="./image/IMG_9264.JPG"
+                    alt="کالکشن پوشاک زنانه دیاموند گالری" class="w-full h-full object-cover">
+            </div>
+
+        </div>
+
+    </section>
+
 </body>
+
 </html>
