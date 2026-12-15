@@ -3,71 +3,263 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#252A31">
   <title>جزئیات محصول | DIAMOND GALLERY</title>
   <link rel="stylesheet" href="../src/output.css">
   <style>
-    html { scroll-behavior: smooth; overflow-x: hidden; }
-    body { font-family: 'vazirmatn', sans-serif; overflow-x: hidden; max-width: 100%; }
-    .size-option[aria-pressed="true"] { background:#252A31; color:#fff; border-color:#252A31; }
+    :root{--ink:#252A31;--gold:#A18461;--sand:#E9E1D6;--muted:#82909A;--line:#e9e6e1;--soft:#f8f7f5}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{margin:0;max-width:100%;overflow-x:hidden;background:#fff;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .topline{height:5px;background:var(--gold)}
+    .site-head{border-bottom:1px solid var(--line);background:#fff}
+    .head-inner{max-width:1180px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-family:Georgia,serif;letter-spacing:4px;font-size:21px;font-weight:700;text-align:center}
+    .brand small{display:block;font:10px Tahoma,sans-serif;letter-spacing:5px;color:var(--muted);margin-top:5px}
+    .back-link,.crumbs{font-size:13px;color:#777}
+    .back-link:hover,.crumbs a:hover{color:var(--gold)}
+    .page{max-width:1180px;margin:auto;padding:28px 24px 80px}
+    .crumbs{margin-bottom:26px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+    .crumbs .sep{color:#c6c0b8}
+    .product-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:clamp(28px,5vw,68px);align-items:start}
+    .gallery{min-width:0}
+    .main-photo{position:relative;background:var(--soft);border-radius:5px;overflow:hidden}
+    .main-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+    .photo-tag{position:absolute;top:18px;right:18px;background:#ffffffdf;padding:8px 13px;font-size:11px;letter-spacing:1px;color:var(--ink)}
+    .thumbs{display:flex;gap:10px;margin-top:13px}
+    .thumb{width:74px;height:88px;border:1px solid var(--line);padding:0;background:#f7f5f2;cursor:pointer;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .thumb.active{border:2px solid var(--gold)}
+    .details{padding:8px 0;min-width:0}
+    .eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);margin:0 0 15px}
+    h1{font-size:clamp(25px,3vw,34px);line-height:1.6;font-weight:600;margin:0 0 8px}
+    .sku{font-size:12px;color:#999;margin:0 0 22px}
+    .price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}
+    .price{font-size:25px;font-weight:700;color:var(--ink)}
+    .currency{font-size:13px;font-weight:400;color:#777}
+    .availability{font-size:11px;color:#55745d;background:#eef5ef;padding:6px 10px;border-radius:20px}
+    .rule{height:1px;background:var(--line);margin:22px 0}
+    .field{margin:22px 0}
+    .field-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .field-title{font-size:13px;font-weight:700}
+    .field-hint{font-size:11px;color:#999}
+    .options{display:flex;flex-wrap:wrap;gap:9px}
+    .option{min-width:48px;min-height:42px;padding:8px 14px;border:1px solid #dedbd5;background:white;border-radius:3px;color:var(--ink);cursor:pointer;transition:.2s}
+    .option:hover{border-color:var(--gold)}
+    .option[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .color-option{width:31px;height:31px;border-radius:50%;border:3px solid white;outline:1px solid #d8d4cd;cursor:pointer}
+    .color-option[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:3px}
+    .quantity{display:inline-flex;align-items:center;border:1px solid var(--line);height:42px;border-radius:3px;overflow:hidden}
+    .quantity button{height:40px;width:40px;border:0;background:#faf9f7;cursor:pointer;font-size:18px}
+    .quantity span{min-width:38px;text-align:center;font-size:14px}
+    .buy-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:26px}
+    .buy-btn{border:0;background:var(--ink);color:white;min-height:52px;padding:13px 20px;cursor:pointer;transition:.2s;font-size:14px}
+    .buy-btn:hover{background:#414b54}
+    .call-btn{height:52px;width:54px;border:1px solid var(--line);display:grid;place-items:center;font-size:19px;color:var(--ink)}
+    .microcopy{font-size:11px;line-height:2;color:#999;margin:12px 0 0}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:25px}
+    .benefit{background:var(--soft);padding:13px 8px;text-align:center;font-size:11px;color:#666;line-height:1.9}
+    .benefit b{display:block;color:var(--gold);font-size:16px;font-weight:400;margin-bottom:3px}
+    .payment{margin-top:26px;border:1px solid var(--line);padding:18px}
+    .payment-title{font-size:13px;font-weight:700;margin:0 0 5px}
+    .payment-sub{font-size:11px;color:#999;margin:0 0 14px;line-height:1.9}
+    .payment-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .payment-card{border:1px solid var(--line);background:#fff;padding:12px 10px;text-align:center;min-width:0}
+    .payment-card strong{display:block;font-size:14px;letter-spacing:.2px}
+    .payment-card span{display:block;font-size:10px;color:#999;margin-top:5px}
+    .payment-note{font-size:10px;color:#9a8b7b;line-height:1.9;margin:12px 0 0}
+    .description{max-width:1180px;margin:12px auto 70px;padding:0 24px}
+    .description-inner{border-top:1px solid var(--line);padding-top:27px}
+    .description h2{font-size:18px;margin:0 0 12px}
+    .description p{font-size:13px;color:#777;line-height:2.2;max-width:780px;margin:0}
+    footer{background:var(--ink);color:#fff;text-align:center;padding:30px 18px;font-size:12px;line-height:2.2}
+    footer .foot-brand{font-family:Georgia,serif;letter-spacing:4px;font-size:17px;margin-bottom:8px}
+    .mobile-buy{display:none}
+    @media(max-width:760px){
+      .head-inner{padding:15px 17px}
+      .brand{font-size:18px}
+      .back-link{font-size:11px}
+      .page{padding:18px 16px 35px}
+      .crumbs{margin-bottom:17px;font-size:11px}
+      .product-layout{grid-template-columns:1fr;gap:25px}
+      .gallery{order:0}
+      .details{order:1;padding:0}
+      .main-photo{border-radius:3px}
+      .main-photo img{aspect-ratio:4/4.7;max-height:520px}
+      .thumb{width:60px;height:70px}
+      .eyebrow{margin-bottom:9px}
+      h1{font-size:25px}
+      .price{font-size:23px}
+      .rule{margin:18px 0}
+      .benefits{gap:7px}
+      .benefit{font-size:10px;padding:10px 5px}
+      .payment{padding:15px}
+      .description{padding:0 16px;margin:0 auto 45px}
+      .mobile-buy{display:grid;position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));grid-template-columns:1fr auto;gap:10px;align-items:center;box-shadow:0 -5px 20px #0000000a}
+      .mobile-buy .buy-btn{min-height:46px}
+      .mobile-price{font-size:13px;font-weight:700;white-space:nowrap}
+      footer{padding-bottom:85px}
+    }
+    @media(max-width:360px){.benefits{grid-template-columns:1fr}.payment-options{grid-template-columns:1fr 1fr}}
   </style>
 </head>
-<body class="bg-white text-[#252A31]">
-  <a href="../index.html" class="block bg-[#252A31] text-white text-center py-3 px-4 text-sm">DIAMOND GALLERY</a>
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <nav class="text-sm text-gray-500 mb-8"><a href="../index.html" class="hover:text-[#A18461]">صفحه اصلی</a> <span class="mx-2">/</span><a href="../index.html#latest-products" class="hover:text-[#A18461]">جدیدترین محصولات</a><span class="mx-2">/</span><span id="crumb-name">جزئیات محصول</span></nav>
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-start">
-      <div class="bg-[#F4F1ED] rounded-2xl overflow-hidden">
-        <img id="product-image" src="../image/2.jfif" alt="تصویر لباس" class="w-full aspect-[4/5] object-cover">
-      </div>
-      <div class="py-2">
-        <p class="text-xs tracking-[3px] text-[#A18461] mb-4">DIAMOND COLLECTION</p>
-        <h1 id="product-name" class="text-2xl sm:text-3xl font-semibold mb-4">نام محصول</h1>
-        <p id="product-price" class="text-xl text-[#A18461] mb-6"></p>
-        <div class="border-y border-gray-200 py-6 space-y-3 text-sm leading-8">
-          <p id="product-description" class="text-gray-600"></p>
-          <p><span class="font-semibold">ویژگی:</span> طراحی شیک و مناسب استایل روزمره و مهمانی</p>
-          <p><span class="font-semibold">راهنمای خرید:</span> برای اطلاع از موجودی و جزئیات سایزبندی تماس بگیرید.</p>
+<body>
+  <div class="topline"></div>
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="back-link" href="../index.html#latest-products">← بازگشت به محصولات</a>
+      <a href="../index.html" class="brand">DIAMOND<small>GALLERY</small></a>
+      <a class="back-link" href="tel:09113206830">پشتیبانی</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="crumbs" aria-label="مسیر صفحه">
+      <a href="../index.html">صفحه اصلی</a><span class="sep">/</span>
+      <a href="../index.html#latest-products">جدیدترین محصولات</a><span class="sep">/</span>
+      <span id="crumb-name">جزئیات محصول</span>
+    </nav>
+
+    <section class="product-layout">
+      <div class="gallery">
+        <div class="main-photo">
+          <span class="photo-tag">DIAMOND SELECTION</span>
+          <img id="product-image" src="../image/2.jfif" alt="تصویر محصول">
         </div>
-        <div class="py-6">
-          <p class="font-semibold mb-3">انتخاب سایز</p>
-          <div class="flex flex-wrap gap-2" id="sizes">
-            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">فری‌سایز</button>
-            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">۳۸</button>
-            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">۴۰</button>
-            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">۴۲</button>
+        <div class="thumbs">
+          <button class="thumb active" type="button" aria-label="نمای اصلی محصول"><img id="thumb-image" src="../image/2.jfif" alt=""></button>
+        </div>
+      </div>
+
+      <div class="details">
+        <p class="eyebrow">NEW COLLECTION · DIAMOND GALLERY</p>
+        <h1 id="product-name">نام محصول</h1>
+        <p class="sku" id="product-sku">کد محصول: DG-001</p>
+
+        <div class="price-row">
+          <strong class="price" id="product-price"></strong>
+          <span class="currency">تومان</span>
+          <span class="availability">● آمادهٔ استعلام موجودی</span>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="field">
+          <div class="field-head"><span class="field-title">انتخاب سایز</span><span class="field-hint">برای انتخاب، روی سایز بزنید</span></div>
+          <div class="options" id="sizes">
+            <button type="button" class="option" aria-pressed="false">فری‌سایز</button>
+            <button type="button" class="option" aria-pressed="false">۳۸</button>
+            <button type="button" class="option" aria-pressed="false">۴۰</button>
+            <button type="button" class="option" aria-pressed="false">۴۲</button>
           </div>
         </div>
-        <a href="tel:09113206830" class="block text-center bg-[#252A31] text-white rounded-xl py-4 px-6 hover:bg-[#65747C] transition">تماس برای سفارش و استعلام موجودی</a>
-        <p class="text-xs text-gray-500 mt-4 leading-6">برای ثبت سفارش، لطفاً نام محصول و سایز انتخابی را هنگام تماس اعلام کنید.</p>
+
+        <div class="field">
+          <div class="field-head"><span class="field-title">انتخاب رنگ</span><span class="field-hint" id="selected-color">مشکی</span></div>
+          <div class="options" id="colors">
+            <button type="button" class="color-option" style="background:#24212a" aria-label="مشکی" data-color="مشکی" aria-pressed="true"></button>
+            <button type="button" class="color-option" style="background:#e8e0d2" aria-label="کرم" data-color="کرم" aria-pressed="false"></button>
+            <button type="button" class="color-option" style="background:#92918d" aria-label="طوسی" data-color="طوسی" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head"><span class="field-title">تعداد</span></div>
+          <div class="quantity"><button type="button" id="minus" aria-label="کم کردن تعداد">−</button><span id="quantity">۱</span><button type="button" id="plus" aria-label="افزایش تعداد">+</button></div>
+        </div>
+
+        <div class="buy-row">
+          <a id="order-link" class="buy-btn" href="tel:09113206830" style="display:grid;place-items:center">استعلام و ثبت سفارش</a>
+          <a class="call-btn" href="tel:09113206830" aria-label="تماس با فروشگاه">☎</a>
+        </div>
+        <p class="microcopy">برای ثبت سفارش، نام محصول، سایز و رنگ انتخابی را هنگام تماس اعلام کنید.</p>
+
+        <div class="benefits">
+          <div class="benefit"><b>◇</b>تضمین کیفیت</div>
+          <div class="benefit"><b>↗</b>ارسال سریع</div>
+          <div class="benefit"><b>□</b>بسته‌بندی شیک</div>
+        </div>
+
+        <section class="payment" aria-label="روش‌های پرداخت">
+          <h2 class="payment-title">روش‌های پرداخت</h2>
+          <p class="payment-sub">امکان پرداخت از طریق روش‌های زیر پس از فعال‌سازی اتصال درگاه‌ها فراهم می‌شود.</p>
+          <div class="payment-options">
+            <div class="payment-card"><strong>SNAPP! PAY</strong><span>پرداخت اقساطی اسنپ‌پی</span></div>
+            <div class="payment-card"><strong>DIGIPAY</strong><span>پرداخت اعتباری دیجی‌پی</span></div>
+          </div>
+          <p class="payment-note">درگاه‌های پرداخت آنلاین هنوز به این فروشگاه متصل نشده‌اند؛ برای خرید فعلاً با پشتیبانی تماس بگیرید.</p>
+        </section>
       </div>
     </section>
   </main>
-  <footer class="bg-[#252A31] text-white text-center py-7 px-4 text-sm">
-    <p class="tracking-widest mb-2">DIAMOND GALLERY</p>
-    <p class="text-gray-300">برای راهنمایی و سفارش: <a href="tel:09113206830" dir="ltr">09113206830</a></p>
+
+  <section class="description">
+    <div class="description-inner">
+      <h2>دربارهٔ محصول</h2>
+      <p id="product-description"></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-brand">DIAMOND GALLERY</div>
+    <div>برای راهنمایی و ثبت سفارش با ما در ارتباط باشید.</div>
+    <a href="tel:09113206830" dir="ltr">09113206830</a>
   </footer>
+
+  <div class="mobile-buy">
+    <a id="mobile-order-link" class="buy-btn" href="tel:09113206830" style="display:grid;place-items:center">استعلام و ثبت سفارش</a>
+    <div class="mobile-price" id="mobile-price"></div>
+  </div>
+
   <script>
     const products = {
-      "classic-blouse": { name: "شومیز کلاسیک زنانه", price: "۴۹٬۰۰۰ تومان", image: "../image/2.jfif", description: "شومیز کلاسیک زنانه با ظاهری ساده و شیک؛ انتخابی کاربردی برای ساخت استایل‌های متنوع." },
-      "women-blazer": { name: "کت زنانه", price: "۳۹٬۰۰۰ تومان", image: "../image/2.jfif", description: "کت زنانه با استایلی مرتب و جذاب؛ مناسب ست کردن با شلوار و دامن." },
-      "party-blouse": { name: "بلوز مجلسی", price: "۴۵٬۰۰۰ تومان", image: "../image/2.jfif", description: "بلوز مجلسی زنانه برای داشتن ظاهری آراسته در دورهمی‌ها و مناسبت‌ها." },
-      "fabric-trousers": { name: "شلوار پارچه‌ای", price: "۴۹٬۰۰۰ تومان", image: "../image/2.jfif", description: "شلوار پارچه‌ای زنانه با قابلیت ست شدن در استایل‌های رسمی و روزمره." }
+      "classic-blouse": { name:"شومیز کلاسیک زنانه", price:"۴۹٬۰۰۰", image:"../image/2.jfif", sku:"DG-001", description:"شومیز کلاسیک زنانه با ظاهری ساده و شیک؛ انتخابی کاربردی برای ساخت استایل‌های متنوع و استفاده در موقعیت‌های مختلف." },
+      "women-blazer": { name:"کت زنانه", price:"۳۹٬۰۰۰", image:"../image/2.jfif", sku:"DG-002", description:"کت زنانه با استایلی مرتب و جذاب؛ مناسب ست کردن با شلوار و دامن و ساخت یک استایل شیک." },
+      "party-blouse": { name:"بلوز مجلسی", price:"۴۵٬۰۰۰", image:"../image/2.jfif", sku:"DG-003", description:"بلوز مجلسی زنانه برای داشتن ظاهری آراسته در دورهمی‌ها و مناسبت‌ها." },
+      "fabric-trousers": { name:"شلوار پارچه‌ای", price:"۴۹٬۰۰۰", image:"../image/2.jfif", sku:"DG-004", description:"شلوار پارچه‌ای زنانه با قابلیت ست شدن در استایل‌های رسمی و روزمره." }
     };
-    const id = new URLSearchParams(window.location.search).get("id");
+    const id = new URLSearchParams(location.search).get("id");
     const product = products[id] || products["classic-blouse"];
+    const byId = id => document.getElementById(id);
+    byId("product-name").textContent = product.name;
+    byId("crumb-name").textContent = product.name;
+    byId("product-price").textContent = product.price;
+    byId("mobile-price").textContent = product.price + " تومان";
+    byId("product-sku").textContent = "کد محصول: " + product.sku;
+    byId("product-description").textContent = product.description;
+    byId("product-image").src = product.image;
+    byId("thumb-image").src = product.image;
+    byId("product-image").alt = product.name;
     document.title = product.name + " | DIAMOND GALLERY";
-    document.getElementById("product-name").textContent = product.name;
-    document.getElementById("crumb-name").textContent = product.name;
-    document.getElementById("product-price").textContent = product.price;
-    document.getElementById("product-description").textContent = product.description;
-    document.getElementById("product-image").src = product.image;
-    document.getElementById("product-image").alt = product.name;
-    document.querySelectorAll(".size-option").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".size-option").forEach(item => item.setAttribute("aria-pressed", "false"));
-        button.setAttribute("aria-pressed", "true");
-      });
-    });
+
+    let selectedSize = "";
+    let selectedColor = "مشکی";
+    let quantity = 1;
+    const digits = value => String(value).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    function updateOrderLinks(){
+      const text = "سلام، برای سفارش " + product.name + " با سایز " + (selectedSize || "نامشخص") + "، رنگ " + selectedColor + " و تعداد " + quantity + " راهنمایی می‌خواهم.";
+      const href = "https://wa.me/989113206830?text=" + encodeURIComponent(text);
+      byId("order-link").href = href;
+      byId("mobile-order-link").href = href;
+    }
+    document.querySelectorAll("#sizes .option").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll("#sizes .option").forEach(item => item.setAttribute("aria-pressed","false"));
+      button.setAttribute("aria-pressed","true");
+      selectedSize = button.textContent.trim();
+      updateOrderLinks();
+    }));
+    document.querySelectorAll("#colors .color-option").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll("#colors .color-option").forEach(item => item.setAttribute("aria-pressed","false"));
+      button.setAttribute("aria-pressed","true");
+      selectedColor = button.dataset.color;
+      byId("selected-color").textContent = selectedColor;
+      updateOrderLinks();
+    }));
+    byId("minus").addEventListener("click", () => { quantity = Math.max(1, quantity-1); byId("quantity").textContent = String(quantity).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]); updateOrderLinks(); });
+    byId("plus").addEventListener("click", () => { quantity++; byId("quantity").textContent = String(quantity).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]); updateOrderLinks(); });
+    updateOrderLinks();
   </script>
 </body>
 </html>
