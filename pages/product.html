@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جزئیات محصول | DIAMOND GALLERY</title>
+  <link rel="stylesheet" href="../src/output.css">
+  <style>
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'vazirmatn', sans-serif; overflow-x: hidden; max-width: 100%; }
+    .size-option[aria-pressed="true"] { background:#252A31; color:#fff; border-color:#252A31; }
+  </style>
+</head>
+<body class="bg-white text-[#252A31]">
+  <a href="../index.html" class="block bg-[#252A31] text-white text-center py-3 px-4 text-sm">DIAMOND GALLERY</a>
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <nav class="text-sm text-gray-500 mb-8"><a href="../index.html" class="hover:text-[#A18461]">صفحه اصلی</a> <span class="mx-2">/</span><a href="../index.html#latest-products" class="hover:text-[#A18461]">جدیدترین محصولات</a><span class="mx-2">/</span><span id="crumb-name">جزئیات محصول</span></nav>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-start">
+      <div class="bg-[#F4F1ED] rounded-2xl overflow-hidden">
+        <img id="product-image" src="../image/2.jfif" alt="تصویر لباس" class="w-full aspect-[4/5] object-cover">
+      </div>
+      <div class="py-2">
+        <p class="text-xs tracking-[3px] text-[#A18461] mb-4">DIAMOND COLLECTION</p>
+        <h1 id="product-name" class="text-2xl sm:text-3xl font-semibold mb-4">نام محصول</h1>
+        <p id="product-price" class="text-xl text-[#A18461] mb-6"></p>
+        <div class="border-y border-gray-200 py-6 space-y-3 text-sm leading-8">
+          <p id="product-description" class="text-gray-600"></p>
+          <p><span class="font-semibold">ویژگی:</span> طراحی شیک و مناسب استایل روزمره و مهمانی</p>
+          <p><span class="font-semibold">راهنمای خرید:</span> برای اطلاع از موجودی و جزئیات سایزبندی تماس بگیرید.</p>
+        </div>
+        <div class="py-6">
+          <p class="font-semibold mb-3">انتخاب سایز</p>
+          <div class="flex flex-wrap gap-2" id="sizes">
+            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">فری‌سایز</button>
+            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">۳۸</button>
+            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">۴۰</button>
+            <button type="button" class="size-option border border-gray-300 rounded-lg px-5 py-2" aria-pressed="false">۴۲</button>
+          </div>
+        </div>
+        <a href="tel:09113206830" class="block text-center bg-[#252A31] text-white rounded-xl py-4 px-6 hover:bg-[#65747C] transition">تماس برای سفارش و استعلام موجودی</a>
+        <p class="text-xs text-gray-500 mt-4 leading-6">برای ثبت سفارش، لطفاً نام محصول و سایز انتخابی را هنگام تماس اعلام کنید.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-[#252A31] text-white text-center py-7 px-4 text-sm">
+    <p class="tracking-widest mb-2">DIAMOND GALLERY</p>
+    <p class="text-gray-300">برای راهنمایی و سفارش: <a href="tel:09113206830" dir="ltr">09113206830</a></p>
+  </footer>
+  <script>
+    const products = {
+      "classic-blouse": { name: "شومیز کلاسیک زنانه", price: "۴۹٬۰۰۰ تومان", image: "../image/2.jfif", description: "شومیز کلاسیک زنانه با ظاهری ساده و شیک؛ انتخابی کاربردی برای ساخت استایل‌های متنوع." },
+      "women-blazer": { name: "کت زنانه", price: "۳۹٬۰۰۰ تومان", image: "../image/2.jfif", description: "کت زنانه با استایلی مرتب و جذاب؛ مناسب ست کردن با شلوار و دامن." },
+      "party-blouse": { name: "بلوز مجلسی", price: "۴۵٬۰۰۰ تومان", image: "../image/2.jfif", description: "بلوز مجلسی زنانه برای داشتن ظاهری آراسته در دورهمی‌ها و مناسبت‌ها." },
+      "fabric-trousers": { name: "شلوار پارچه‌ای", price: "۴۹٬۰۰۰ تومان", image: "../image/2.jfif", description: "شلوار پارچه‌ای زنانه با قابلیت ست شدن در استایل‌های رسمی و روزمره." }
+    };
+    const id = new URLSearchParams(window.location.search).get("id");
+    const product = products[id] || products["classic-blouse"];
+    document.title = product.name + " | DIAMOND GALLERY";
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("crumb-name").textContent = product.name;
+    document.getElementById("product-price").textContent = product.price;
+    document.getElementById("product-description").textContent = product.description;
+    document.getElementById("product-image").src = product.image;
+    document.getElementById("product-image").alt = product.name;
+    document.querySelectorAll(".size-option").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".size-option").forEach(item => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+</body>
+</html>
